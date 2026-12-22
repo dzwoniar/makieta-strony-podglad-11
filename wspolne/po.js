@@ -8,7 +8,7 @@
     otworz(el);var c=el.closest('details.po-d')||el,ruch=0;e.preventDefault();
     // strona Rodaka ma wlasny skrypt, ktory przewija za daleko: przy zwinietych sekcjach przewijamy tylko my
     if(document.body.dataset.klient==='rodak'&&c!==el){e.stopImmediatePropagation();if(a.closest('#mobilePanel'))document.getElementById('mobilePanelOverlay').click()}
-    function h(){var n=document.querySelector('.navbar,.site-header');return n?Math.max(0,n.getBoundingClientRect().bottom)+8:8}
+    function h(){var n=document.querySelector('.navbar-container')||document.querySelector('.navbar,.site-header');return n?Math.max(0,n.getBoundingClientRect().bottom)+8:8}
     function stop(){ruch=1}['wheel','touchstart','keydown'].forEach(function(z){addEventListener(z,stop,{once:true,passive:true})});
     setTimeout(function(){scrollTo({top:c.getBoundingClientRect().top+scrollY-h(),behavior:'smooth'})},60);
     // obrazki doczytuja sie po drodze i przesuwaja strone, wiec na koncu sprawdzamy, czy trafilismy
