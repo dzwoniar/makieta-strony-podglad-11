@@ -1,0 +1,197 @@
+/* Tylko to, czego nie ma w stylach klienta. Kolory i kroje biora sie z jego zmiennych. */
+body[data-klient]{--po-a:var(--color-accent);--po-na:var(--color-primary);--po-t:var(--color-text);--po-l:var(--color-border);--po-kr:var(--font-heading)}
+body[data-klient=zabrze]{--po-a:#ffd500;--po-na:#0a0a0a;--po-t:#212529;--po-l:#e2e2de}
+body[data-klient=rodak]{--po-a:#d62839;--po-na:#fff;--po-t:#1c1c1c;--po-l:#cfd8d3;--po-kr:'Cormorant Garamond',serif}
+html{scroll-padding-top:84px}
+
+/* rzad przesuwany palcem */
+.po-rzad{display:flex!important;grid-template-columns:none!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px!important;padding:4px 20px 14px!important;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.po-rzad::-webkit-scrollbar{display:none}
+.po-rzad>*{flex:0 0 min(84%,360px)!important;width:auto!important;scroll-snap-align:start;opacity:1!important;transform:none!important;margin:0!important}
+.po-rzad.reveal-up,.po-rzad.fade-in{opacity:1!important;transform:none!important}
+.po-rzad:focus-visible{outline:2px solid var(--po-a);outline-offset:4px}
+.po-strz{display:none}
+@media(min-width:900px){.po-rzad{margin-inline:0!important;padding-inline:4px!important;scroll-padding-inline:4px}.po-rzad>*{flex-basis:calc((100% - 28px)/3)!important}
+.po-strz{display:flex;gap:10px;justify-content:center;margin-top:14px}.po-strz button{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer}.po-strz button:disabled{opacity:.3;cursor:default}}
+
+/* opinie: wyglad wizytowki Google, bez kolorow marki */
+.po-g{background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:12px;padding:18px;font-family:Roboto,Arial,sans-serif;text-align:left;display:flex;flex-direction:column}
+.po-g header{display:flex;align-items:center;gap:12px}
+.po-gav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px}
+.po-gos{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.po-gos b{font-weight:500;font-size:16px}
+.po-g small{color:#5f6368;font-size:13px}
+.po-glogo{flex:none;width:22px;height:22px}
+.po-g p{margin:0;color:#1f1f1f}
+.po-g .po-ggw{display:flex;align-items:center;gap:8px;margin:12px 0 8px}
+.po-ggw span,.po-gw5{color:#fbbc04;font-size:18px;letter-spacing:1px;line-height:1}
+.po-g .po-gt{font-size:15px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.po-g.cala .po-gt{-webkit-line-clamp:none;display:block}
+.po-gw{align-self:flex-start;margin-top:4px;padding:10px 0;border:0;background:none;color:#1a56c4;font:500 15px Roboto,Arial,sans-serif;cursor:pointer}
+
+/* historia klientki (Czerski) */
+body[data-klient=zabrze] .po-foto>.portfolio-card{height:290px;min-height:0!important}body[data-klient=zabrze] .po-foto .portfolio-card-gradient{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 45%,rgba(0,0,0,.88) 100%)!important}
+body[data-klient=zabrze] .po-foto .portfolio-card-image{height:100%!important;min-height:0!important;aspect-ratio:auto!important}
+.po-hist{max-width:720px;margin:0 auto 18px;padding:22px 20px;border-radius:var(--radius-xl);background:#fff;color:var(--color-text);text-align:left}
+.po-hist .po-hk{margin:0 0 8px;font-size:.95rem;font-weight:600;color:var(--color-text-light)}
+.po-hist h3{margin:0 0 10px;font:700 1.55rem/1.15 var(--font-heading);color:var(--color-primary);text-wrap:balance}
+.po-hist p{margin:0;font-size:1.05rem;line-height:1.5}
+.po-hist summary{padding:12px 0;font-weight:600;color:var(--color-primary);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.po-hist blockquote{margin:0 0 12px;font-size:1rem;line-height:1.55}
+.po-hist footer{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--color-border);background:none}
+.po-hist footer .po-gw5{margin-left:auto;font-size:16px}
+
+/* sekcje z dolu strony */
+.po-wiecej{padding:48px 0!important;background:var(--color-bg-light,#f7f3ee)}
+body[data-klient=rodak] .po-wiecej>.container{max-width:1100px;margin:auto;padding:0 22px}
+.po-wt{text-align:center;margin-bottom:20px!important}
+.po-d{border-bottom:1px solid var(--po-l)}
+.po-d:first-child{border-top:1px solid var(--po-l)}
+.po-d>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;list-style:none;cursor:pointer;font-weight:600;font-size:1.08rem;color:var(--po-t)}
+.po-d>summary::-webkit-details-marker{display:none}
+.po-d>summary i{position:relative;flex:none;width:18px;height:18px}
+.po-d>summary i::before,.po-d>summary i::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:currentColor;transition:transform .2s}
+.po-d>summary i::after{transform:rotate(90deg)}
+.po-d[open]>summary i::after{transform:none}
+.po-d>summary:focus-visible{outline:2px solid var(--po-a);outline-offset:2px}
+.po-dt{margin-inline:-16px;padding-bottom:8px}body[data-klient=rodak] .po-dt{margin-inline:-22px}
+.po-dt>section{padding-block:26px!important;min-height:0!important}
+.po-dt :is(.reveal-up,.reveal-left,.reveal-right,.fade-in){opacity:1!important;transform:none!important}
+.po-dt #faq :is(.section-header,.faq-header){display:none}
+.po-dt #faq{background:none!important;padding-top:0!important}
+@media(min-width:900px){.po-lista{max-width:1000px;margin-inline:auto}.po-dt{margin-inline:0}}
+
+/* przycisk Kontakt w naglowku (Czerski, Heron) */
+.po-kon{display:none}
+@media(max-width:1023px){.navbar .container .po-kon{display:inline-flex;align-items:center;margin-left:auto;margin-right:54px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--po-a);color:var(--po-na);font-weight:600;font-size:.95rem;text-decoration:none}}
+
+/* CZERSKI: film ma z powrotem swoje style (na zywej stronie na telefonie ich brakuje) */
+.po-kroki .process-cards,.po-kroki .process-grid{gap:12px!important}
+@media(max-width:899px){
+.po-kroki .process-card{display:grid!important;grid-template-columns:112px 1fr;min-height:0!important;align-items:stretch}
+.po-kroki .process-card-image{height:100%!important;min-height:122px;aspect-ratio:auto!important}
+.po-kroki .process-card-image :is(picture,img){width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.po-kroki .process-card-number{top:8px!important;left:8px!important;width:34px!important;height:34px!important;font-size:.9rem!important}
+.po-kroki .process-card-content{padding:14px 16px!important}
+.po-kroki .process-card-title{margin-bottom:6px!important;font-size:1.05rem!important}
+.po-kroki .process-card-desc{margin:0!important;font-size:.97rem!important;line-height:1.45!important}
+body[data-wersja=po] :is(#testimonials,#portfolio,#realizacje,#opinie,#video,#process,#home-staging,#wideo,.contact){padding-block:44px!important}
+body[data-wersja=po] .portals-slider{padding-block:22px!important}
+body[data-wersja=po] :is(#testimonials,#portfolio,#realizacje,#opinie,#video,#process) .section-header{margin-bottom:22px!important}
+#home-staging .staging-grid{gap:20px!important}
+#home-staging .staging-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;margin-top:16px}
+#home-staging .staging-stat{padding:0!important;margin:0!important;border:0!important;justify-content:flex-start!important}
+#home-staging .staging-stat::before,#home-staging .staging-stat::after{display:none!important}
+#home-staging .staging-question{margin-block:12px!important}
+body:is([data-klient=czerski],[data-klient=heron])[data-wersja=po] .hero-stats-numbers{padding-right:72px;align-items:flex-start}
+body[data-klient=zabrze] .hero-stats-numbers{align-items:flex-start}
+#realizacje .portfolio-stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important;padding:16px 10px!important;margin-bottom:18px!important}
+#realizacje .portfolio-stat-divider{display:none!important}
+#realizacje .portfolio-stat-value{font-size:1.2rem!important;white-space:nowrap}
+#realizacje .portfolio-stat-label{font-size:.8rem!important;line-height:1.3}
+#portfolio .portfolio-stats{margin-bottom:18px!important}
+#home-staging .staging-question-icon{display:none}
+}
+
+/* RODAK */
+.po-imie{font:500 1.7rem/1 'Cormorant Garamond',serif;color:#fff;white-space:nowrap}
+.site-header.scrolled .po-imie{color:inherit}
+body:has(.mobile-panel.open) .po-nav{display:none!important}
+body:has(.mobile-panel.open) .po-imie{color:#b51f2e}
+.po-nav{display:none}
+@media(max-width:1023px){.po-nav{display:flex;justify-content:space-between;background:#fff;border-top:1px solid #e3e3e0;padding:0 12px}
+.po-nav a{flex:1;display:grid;place-items:center;min-height:46px;color:#1c1c1c;font:500 .98rem 'Jost',sans-serif;text-decoration:none;border-bottom:3px solid transparent}
+.po-nav a.tu{border-color:#d62839;color:#b51f2e}
+body[data-klient=rodak]{scroll-padding-top:130px}}
+body[data-klient=rodak] .po-foto .property-sold{align-self:flex-start;font-size:.86rem;letter-spacing:.02em;text-transform:none;padding:7px 12px}
+body[data-klient=rodak] #uslugi .btn-outline{color:#fff;border-color:#fff}
+.po-fakt{margin:0;font:400 1.15rem 'Jost',sans-serif;color:#1c1c1c}
+.po-fakt b{color:#b51f2e;font-weight:600}
+.po-film{padding:56px 22px;background:#f7f3ee;text-align:center}
+.po-fin{max-width:760px;margin:auto}
+.po-ekran{position:relative;display:block;width:100%;aspect-ratio:4/5;max-height:78vh;padding:0;border:0;overflow:hidden;background:#2e3b35;cursor:pointer}
+.po-ekran img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.po-ekran::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.po-znak{position:absolute;z-index:2;top:0;left:0;padding:8px 14px;background:#fff;color:#1c1c1c;font:500 .92rem 'Jost',sans-serif}
+.po-play{position:absolute;z-index:2;inset:34% 0 0;margin:auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#d62839;color:#fff;padding-left:4px}
+.po-napis{position:absolute;z-index:2;left:16px;right:16px;bottom:22px;color:#fff;font:500 1.3rem/1.3 'Jost',sans-serif}
+@media(min-width:900px){.po-ekran{aspect-ratio:16/9}}
+
+/* ZABRZE */
+.po-koszt-w{margin-inline:0!important;width:100%!important}
+.po-koszt{padding:22px 18px!important;text-align:left;border-radius:16px!important}
+.po-koszt h2{font-size:1.5rem!important;line-height:1.2!important;margin:0 0 6px!important;text-align:left;text-wrap:balance}
+.po-koszt ul{list-style:none;margin:0;padding:0}
+.po-koszt li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #e6e6e2}
+.po-koszt li span{display:flex;flex-direction:column;gap:3px}
+.po-koszt li b{font-size:1rem;font-weight:600;color:#0a0a0a;line-height:1.3}
+.po-koszt small{font-size:.86rem;line-height:1.4;color:#5a5f66}
+.po-koszt strong{flex:none;font:400 1.28rem var(--font-heading);color:#b3261e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.po-pogl{margin:10px 0 14px!important;font-size:.86rem;color:#5a5f66}
+.po-link{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:#ffd500;color:#0a0a0a;font-weight:600;text-decoration:none}
+.po-lm{background:#0a0a0a;color:#fff}
+.po-lmg{display:grid;gap:22px;justify-items:center;text-align:center}
+.po-lmg img{width:min(62%,300px);height:auto}
+.po-lm p{margin:0 0 18px;font-size:1.05rem;line-height:1.55;color:#e9e9e6}
+.po-lmf{display:grid;gap:10px;text-align:left}
+.po-lmf label{font-weight:500}
+.po-lmf .po-zg{display:grid;grid-template-columns:22px 1fr;gap:10px;font-weight:400;font-size:.84rem;line-height:1.45;color:#c9c9c4}.po-lmf .po-zg input{width:20px;height:20px;min-height:0;margin:1px 0 0;accent-color:#ffd500}
+.po-lmf input{min-height:52px;padding:0 16px;border:1px solid #fff;border-radius:10px;background:#fff;color:#0a0a0a;font:400 1rem var(--font-body)}
+.po-lmf button{min-height:54px;border:0;border-radius:10px;background:#ffd500;color:#0a0a0a;font:600 1.05rem var(--font-body);cursor:pointer}
+.po-d-nr{display:none}
+@media(min-width:900px){.po-m{display:none}.po-d-nr{display:inline}}
+@media(max-width:1023px){body[data-klient=zabrze] .po-koszt-w{margin-bottom:24px!important}}
+.po-dol{position:fixed;z-index:9990;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.25fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0a0a0a;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+.po-dol a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:10px;border:1px solid #8a8a84;color:#fff;font:600 1rem var(--font-body);text-decoration:none}
+.po-dol a.po-gl{background:#ffd500;border-color:#ffd500;color:#0a0a0a}
+body[data-klient=zabrze] footer{padding-bottom:104px!important}
+.po-lewo{display:none}
+@media(max-width:1023px){body[data-klient=zabrze] .navbar .container{flex-direction:row-reverse;justify-content:flex-end!important;gap:16px}
+body[data-klient=zabrze] .nav-menu{left:0!important;right:auto!important}}
+@media(min-width:900px){.po-lmg{grid-template-columns:320px 1fr;justify-items:start;text-align:left;gap:48px;align-items:center;max-width:920px;margin:auto}.po-lmg img{width:100%}
+.po-dol{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:460px;border-radius:16px}}
+/* menu po lewej: na laptopie waskie (kropki, nazwa po najechaniu), od 1540 px z nazwami, zeby nie zaslaniac tekstu */
+@media(min-width:1024px){.po-lewo{position:fixed;z-index:900;left:8px;top:50%;transform:translateY(-50%);display:grid;gap:2px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.16)}
+.po-lewo a{position:relative;display:grid;place-items:center;width:30px;height:32px;border-radius:8px;color:#0a0a0a;font:500 .92rem var(--font-body);text-decoration:none}
+.po-lewo a::before{content:"";width:9px;height:9px;border-radius:50%;background:#9a9a94}.po-lewo a.tu::before{background:#0a0a0a}.po-lewo a.tu{background:#ffd500}
+.po-lewo span{position:absolute;left:42px;padding:7px 12px;border-radius:8px;background:#0a0a0a;color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.po-lewo a:is(:hover,:focus-visible) span{opacity:1}}
+@media(min-width:1540px){.po-lewo{left:18px;padding:10px}.po-lewo a{display:block;width:auto;height:auto;padding:9px 14px}.po-lewo a::before{content:none}.po-lewo span{position:static;padding:0;background:none;color:inherit;opacity:1}}
+
+/* HERON */
+.po-opk>*{display:flex;flex-direction:column}
+@media(prefers-reduced-motion:reduce){.po-d>summary i::after{transition:none}}
+/* Heron: gwiazdki i data w jednym rowku pod nazwiskiem (karta w rzedzie jest wezsza niz w oryginale) */
+@media(max-width:700px){body[data-klient=heron][data-wersja=po] .testimonial-meta{display:flex;align-items:center;gap:10px;width:100%;text-align:left}}
+/* Heron po kontroli: dowody widac juz na pierwszym ekranie, czytelny podtytul, rowne liczby */
+body[data-klient=heron][data-wersja=po] #hero .hero-subtitle strong{color:inherit}
+body[data-klient=heron][data-wersja=po] #home-staging .staging-stats{align-items:start}
+@media(max-width:700px){body:is([data-klient=heron],[data-klient=czerski])[data-wersja=po] :is(#hero,.hero){min-height:0}}
+@media(min-width:701px){body[data-klient=heron][data-wersja=po] #portfolio .portfolio-stats{grid-template-columns:minmax(0,420px);justify-content:center}}
+/* tytul z listy nie powtarza sie drugi raz tuz pod spodem */
+.po-dt :is(.section-tag,.section-label){display:none!important}
+
+/* rosnie tylko rozwinieta opinia */
+.po-rzad.otw{align-items:flex-start}
+.po-hist footer small{font-size:.86rem;color:var(--color-text-light)}
+body[data-klient=zabrze] footer li>span{color:inherit;opacity:.72}
+/* Czerski, punkt 3 raportu: na telefonie tekst od lewej (uklad F), na komputerze niskie karty 2 na 2 */
+@media(max-width:899px){body[data-klient=czerski][data-wersja=po] :is(#testimonials,#portfolio,#wideo,#process,#home-staging,#wiecej) :is(.section-header,.section-title,.section-tag,.staging-content,.po-tyt){text-align:left!important;margin-inline:0!important}
+body[data-klient=czerski][data-wersja=po] #testimonials .google-reviews-badge{margin-inline:0 auto!important}
+body[data-klient=czerski][data-wersja=po] #home-staging .staging-stat{text-align:left}}
+@media(min-width:900px){.po-kroki .process-cards{display:grid!important;grid-template-columns:1fr 1fr;gap:22px!important}
+.po-kroki .process-card{display:grid!important;grid-template-columns:200px 1fr;min-height:0!important;height:auto!important;direction:ltr;align-items:stretch}
+.po-kroki .process-card>*{order:0!important}.po-kroki .process-card .process-card-image{order:-1!important}
+.po-kroki .process-card-image{height:100%!important;min-height:210px;aspect-ratio:auto!important}
+.po-kroki .process-card-image :is(picture,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po-kroki .process-card-content{padding:26px 28px!important}.po-kroki .process-card-desc{margin:0!important}}
+/* Rodak po kontroli: pasek skrotow nie przecina glowy na zdjeciu, rowne karty, czytelne karty na zdjeciu Katowic */
+@media(max-width:1023px){body[data-klient=rodak][data-wersja=po] .hero-bg{top:112px}
+body[data-klient=rodak][data-wersja=po] .site-header{background:rgba(247,243,238,.98)}
+body[data-klient=rodak][data-wersja=po] .site-header .po-imie{color:#1c1c1c}
+body[data-klient=rodak][data-wersja=po] .site-header .nav-toggle{color:#d62839}}
+body[data-klient=rodak] .po-foto .property-card{height:auto!important}
+body[data-klient=rodak] .po-dt .city-banner-overlay{background:rgba(22,33,28,.8)!important}
+@media(min-width:900px){.po-kroki .process-card-number{top:14px!important;left:14px!important;right:auto!important;transform:none!important}.po-ekran img{object-position:50% 18%}}
+.po-hist footer b{line-height:1.25}.po-hist footer small{white-space:nowrap}
+@media(max-width:480px){.po-hist footer{flex-wrap:wrap}.po-hist footer b{white-space:nowrap}.po-hist footer small{order:3;flex-basis:100%;margin:-6px 0 0 34px}}

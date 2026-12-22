@@ -1,0 +1,209 @@
+/* Style sekcji filmu z motywu klienta (main.css). Na zywej stronie na telefonie nie laduja sie. */
+/* ==========================================================================
+   VSL SECTION - Bunny Stream iframe
+   ========================================================================== */
+
+.vsl-player {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+.vsl-player--portrait {
+  max-width: 380px;
+  aspect-ratio: 9 / 16;
+}
+
+/* Sam tytul nad kadrem - bez tagu i bez podtytulu. Gorny padding scietny,
+   zeby sekcja siedziala tuz pod hero, a nie odplywala od niego. */
+.vsl-section {
+  padding-top: var(--space-xl);
+}
+.vsl-section .section-header {
+  margin-bottom: var(--space-lg);
+}
+/* Jedno lekkie zdanie pod tytulem - ciensze i bardziej wyszarzone niz
+   zwykly .section-subtitle, zeby nie rywalizowalo z tytulem i krokami. */
+.vsl-lead {
+  max-width: 52ch;
+  margin: var(--space-sm) auto 0;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Kroki nad kadrem: "1 Obejrzyj wideo --- 2 Umow wycene".
+   Pokazuja, ze film to dopiero polowa drogi, a druga polowa to formularz. */
+.vsl-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.vsl-step,
+.vsl-step a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(255,255,255,0.85);
+}
+.vsl-step a:hover { color: #fff; }
+.vsl-step b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  flex: 0 0 auto;
+}
+.vsl-step--now b {
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+.vsl-step--next b {
+  border: 1px solid rgba(var(--color-accent-rgb),0.6);
+  color: var(--color-accent);
+}
+/* Pulsujaca obwodka przy kroku 2 - prowadzi wzrok do formularza. */
+.vsl-step--next b::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  animation: vsl-step-pulse 2.4s ease-out infinite;
+}
+.vsl-step + .vsl-step::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  flex: 0 0 auto;
+}
+@keyframes vsl-step-pulse {
+  0%   { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+/* Przycisk pod kadrem - domyka krok 2. Pulsuje spokojnie, zatrzymuje sie
+   pod kursorem, zeby nie drgal w chwili klikniecia. */
+.vsl-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-xl);
+}
+.vsl-cta-btn {
+  padding: 1rem 1.7rem;
+  animation: vsl-cta-pulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.vsl-cta-btn:hover,
+.vsl-cta-btn:focus-visible { animation-play-state: paused; }
+@keyframes vsl-cta-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--color-accent-rgb),0.55); }
+  70%  { box-shadow: 0 0 0 20px rgba(var(--color-accent-rgb),0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--color-accent-rgb),0); }
+}
+
+@media (max-width: 560px) {
+  .vsl-steps { font-size: 0.82rem; gap: 0.5rem 0.65rem; }
+  .vsl-step + .vsl-step::before { width: 14px; }
+  .vsl-cta-btn { width: 100%; justify-content: center; }
+}
+.vsl-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Nakladka z dzwiekiem (tryb autoplay).
+   Nagranie rusza wyciszone, bo tylko tak przegladarka pozwala na
+   autoodtwarzanie. Nakladka przykrywa caly kadr, zeby klikniecie gdziekolwiek
+   wlaczalo dzwiek, a nie tylko trafienie w mala pigulke. Widoczna jest tylko
+   pigulka w prawym gornym rogu, zeby nie zaslaniac twarzy i napisow. */
+.vsl-sound {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.1) 26%, rgba(0,0,0,0.14) 100%);
+  transition: opacity 0.28s ease;
+}
+.vsl-sound.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.vsl-sound-pill {
+  position: absolute;
+  top: clamp(0.65rem, 1.6vw, 1.05rem);
+  right: clamp(0.65rem, 1.6vw, 1.05rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #fff;
+  color: var(--color-primary);
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(0.74rem, 1.6vw, 0.88rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+  animation: vsl-sound-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.vsl-sound-pill svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+.vsl-sound:hover .vsl-sound-pill,
+.vsl-sound:focus-visible .vsl-sound-pill {
+  animation-play-state: paused;
+  transform: scale(1.04);
+}
+.vsl-sound-short { display: none; }
+
+@media (max-width: 640px) {
+  /* Na waskim kadrze pelne zdanie zjadaloby ponad polowe szerokosci. */
+  .vsl-sound-long { display: none; }
+  .vsl-sound-short { display: inline; }
+  .vsl-sound-pill { padding: 0.52rem 0.85rem; font-size: 0.78rem; gap: 0.4rem; }
+}
+
+@keyframes vsl-sound-pulse {
+  0%   { box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 0 rgba(255,255,255,0.75); }
+  70%  { box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 14px rgba(255,255,255,0); }
+  100% { box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 0 rgba(255,255,255,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vsl-sound-pill,
+  .vsl-cta-btn,
+  .vsl-step--next b::after {
+    animation: none;
+  }
+  .vsl-sound-pill { box-shadow: 0 8px 26px rgba(0,0,0,0.35); }
+  .vsl-step--next b::after { opacity: 0; }
+}
+
